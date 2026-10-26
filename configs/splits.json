@@ -1,0 +1,6 @@
+{
+  "version": "fixture-splits-v1",
+  "purpose": "Structural smoke testing only. Both fixtures are public and built into the simulator; this is not an unseen model benchmark.",
+  "development": ["zero_none"],
+  "structural_holdout": ["index_boundary"]
+}

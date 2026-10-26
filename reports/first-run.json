@@ -1,0 +1,515 @@
+{
+  "run": {
+    "id": "70bcff519f0b41269ebbb45ab2034afd",
+    "request_id": "1c2f6668acdd4d298fa406de5dcc5c37",
+    "status": "completed",
+    "created_at": "2026-10-22T12:45:51.716389+00:00",
+    "updated_at": "2026-10-22T12:45:56.363582+00:00",
+    "repo": "C:\\Users\\dipoo\\Documents\\Codex\\2026-10-22\\mizan-2\\outputs\\mizan\\examples\\zero_none",
+    "issue": "Use the default only when timeout is None; preserve zero and every explicit numeric value.",
+    "config": {
+      "provider": "simulation",
+      "policy": "selective",
+      "total_seconds": 90,
+      "tool_timeout_seconds": 15,
+      "max_tool_calls": 20,
+      "max_candidates": 2,
+      "max_output_bytes": 32768,
+      "model": "",
+      "endpoint": "",
+      "runner": "trusted_fixture"
+    },
+    "mode": "SIMULATION",
+    "summary": {
+      "status": "completed",
+      "mode": "SIMULATION",
+      "selected_candidate": "candidate-01",
+      "diff": "--- a/settings.py\n+++ b/settings.py\n@@ -1,3 +1,3 @@\n def choose_timeout(value, default=30):\n     \"\"\"Use the default only when value is None. Zero disables waiting.\"\"\"\n-    return value or default\n+    return default if value is None else value\n",
+      "checks": [
+        {
+          "status": "finished",
+          "returncode": 0,
+          "output": "test_explicit_positive_preserved (tests.test_existing.ExistingTests.test_explicit_positive_preserved) ... ok\r\ntest_none_uses_default (tests.test_existing.ExistingTests.test_none_uses_default) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.001s\r\n\r\nOK\r\n",
+          "output_truncated": false,
+          "duration_seconds": 1.344,
+          "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+          "name": "original_existing",
+          "suite": "tests",
+          "classification": "passed"
+        },
+        {
+          "status": "finished",
+          "returncode": 1,
+          "output": "test_negative_and_custom_default (fixed_tests.test_requirements.RequirementTests.test_negative_and_custom_default) ... ok\r\ntest_zero_is_preserved (fixed_tests.test_requirements.RequirementTests.test_zero_is_preserved) ... FAIL\r\n\r\n======================================================================\r\nFAIL: test_zero_is_preserved (fixed_tests.test_requirements.RequirementTests.test_zero_is_preserved)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\dipoo\\Documents\\Codex\\2026-10-22\\mizan-2\\outputs\\mizan\\.mizan\\runs\\70bcff519f0b41269ebbb45ab2034afd\\qualification\\fixed_tests\\test_requirements.py\", line 6, in test_zero_is_preserved\r\n    self.assertEqual(choose_timeout(0), 0)\r\nAssertionError: 30 != 0\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.002s\r\n\r\nFAILED (failures=1)\r\n",
+          "output_truncated": false,
+          "duration_seconds": 0.953,
+          "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+          "name": "original_generated_qualification",
+          "suite": "fixed_tests",
+          "classification": "behavioral_failure"
+        },
+        {
+          "status": "finished",
+          "returncode": 0,
+          "output": "test_explicit_positive_preserved (tests.test_existing.ExistingTests.test_explicit_positive_preserved) ... ok\r\ntest_none_uses_default (tests.test_existing.ExistingTests.test_none_uses_default) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.000s\r\n\r\nOK\r\n",
+          "output_truncated": false,
+          "duration_seconds": 0.344,
+          "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+          "name": "candidate-01_existing",
+          "suite": "tests",
+          "classification": "passed"
+        },
+        {
+          "status": "finished",
+          "returncode": 0,
+          "output": "test_negative_and_custom_default (fixed_tests.test_requirements.RequirementTests.test_negative_and_custom_default) ... ok\r\ntest_zero_is_preserved (fixed_tests.test_requirements.RequirementTests.test_zero_is_preserved) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.000s\r\n\r\nOK\r\n",
+          "output_truncated": false,
+          "duration_seconds": 0.266,
+          "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+          "name": "candidate-01_generated",
+          "suite": "fixed_tests",
+          "classification": "passed"
+        },
+        {
+          "status": "finished",
+          "returncode": 1,
+          "output": "test_explicit_positive_preserved (tests.test_existing.ExistingTests.test_explicit_positive_preserved) ... FAIL\r\ntest_none_uses_default (tests.test_existing.ExistingTests.test_none_uses_default) ... ok\r\n\r\n======================================================================\r\nFAIL: test_explicit_positive_preserved (tests.test_existing.ExistingTests.test_explicit_positive_preserved)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\dipoo\\Documents\\Codex\\2026-10-22\\mizan-2\\outputs\\mizan\\.mizan\\runs\\70bcff519f0b41269ebbb45ab2034afd\\candidate-02\\tests\\test_existing.py\", line 8, in test_explicit_positive_preserved\r\n    self.assertEqual(choose_timeout(7), 7)\r\nAssertionError: 30 != 7\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.001s\r\n\r\nFAILED (failures=1)\r\n",
+          "output_truncated": false,
+          "duration_seconds": 0.297,
+          "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+          "name": "candidate-02_existing",
+          "suite": "tests",
+          "classification": "behavioral_failure"
+        },
+        {
+          "status": "finished",
+          "returncode": 1,
+          "output": "test_negative_and_custom_default (fixed_tests.test_requirements.RequirementTests.test_negative_and_custom_default) ... FAIL\r\ntest_zero_is_preserved (fixed_tests.test_requirements.RequirementTests.test_zero_is_preserved) ... ok\r\n\r\n======================================================================\r\nFAIL: test_negative_and_custom_default (fixed_tests.test_requirements.RequirementTests.test_negative_and_custom_default)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\dipoo\\Documents\\Codex\\2026-10-22\\mizan-2\\outputs\\mizan\\.mizan\\runs\\70bcff519f0b41269ebbb45ab2034afd\\candidate-02\\fixed_tests\\test_requirements.py\", line 8, in test_negative_and_custom_default\r\n    self.assertEqual(choose_timeout(-1), -1)\r\nAssertionError: 30 != -1\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.001s\r\n\r\nFAILED (failures=1)\r\n",
+          "output_truncated": false,
+          "duration_seconds": 0.312,
+          "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+          "name": "candidate-02_generated",
+          "suite": "fixed_tests",
+          "classification": "behavioral_failure"
+        }
+      ],
+      "candidates": [
+        {
+          "id": "candidate-01",
+          "status": "passed_executed_checks",
+          "checks": [
+            {
+              "status": "finished",
+              "returncode": 0,
+              "output": "test_explicit_positive_preserved (tests.test_existing.ExistingTests.test_explicit_positive_preserved) ... ok\r\ntest_none_uses_default (tests.test_existing.ExistingTests.test_none_uses_default) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.000s\r\n\r\nOK\r\n",
+              "output_truncated": false,
+              "duration_seconds": 0.344,
+              "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+              "name": "candidate-01_existing",
+              "suite": "tests",
+              "classification": "passed"
+            },
+            {
+              "status": "finished",
+              "returncode": 0,
+              "output": "test_negative_and_custom_default (fixed_tests.test_requirements.RequirementTests.test_negative_and_custom_default) ... ok\r\ntest_zero_is_preserved (fixed_tests.test_requirements.RequirementTests.test_zero_is_preserved) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.000s\r\n\r\nOK\r\n",
+              "output_truncated": false,
+              "duration_seconds": 0.266,
+              "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+              "name": "candidate-01_generated",
+              "suite": "fixed_tests",
+              "classification": "passed"
+            }
+          ],
+          "diff": "--- a/settings.py\n+++ b/settings.py\n@@ -1,3 +1,3 @@\n def choose_timeout(value, default=30):\n     \"\"\"Use the default only when value is None. Zero disables waiting.\"\"\"\n-    return value or default\n+    return default if value is None else value\n",
+          "score": 2,
+          "rationale": "Audited deterministic candidate; this is a simulation, not model output"
+        },
+        {
+          "id": "candidate-02",
+          "status": "rejected",
+          "checks": [
+            {
+              "status": "finished",
+              "returncode": 1,
+              "output": "test_explicit_positive_preserved (tests.test_existing.ExistingTests.test_explicit_positive_preserved) ... FAIL\r\ntest_none_uses_default (tests.test_existing.ExistingTests.test_none_uses_default) ... ok\r\n\r\n======================================================================\r\nFAIL: test_explicit_positive_preserved (tests.test_existing.ExistingTests.test_explicit_positive_preserved)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\dipoo\\Documents\\Codex\\2026-10-22\\mizan-2\\outputs\\mizan\\.mizan\\runs\\70bcff519f0b41269ebbb45ab2034afd\\candidate-02\\tests\\test_existing.py\", line 8, in test_explicit_positive_preserved\r\n    self.assertEqual(choose_timeout(7), 7)\r\nAssertionError: 30 != 7\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.001s\r\n\r\nFAILED (failures=1)\r\n",
+              "output_truncated": false,
+              "duration_seconds": 0.297,
+              "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+              "name": "candidate-02_existing",
+              "suite": "tests",
+              "classification": "behavioral_failure"
+            },
+            {
+              "status": "finished",
+              "returncode": 1,
+              "output": "test_negative_and_custom_default (fixed_tests.test_requirements.RequirementTests.test_negative_and_custom_default) ... FAIL\r\ntest_zero_is_preserved (fixed_tests.test_requirements.RequirementTests.test_zero_is_preserved) ... ok\r\n\r\n======================================================================\r\nFAIL: test_negative_and_custom_default (fixed_tests.test_requirements.RequirementTests.test_negative_and_custom_default)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\dipoo\\Documents\\Codex\\2026-10-22\\mizan-2\\outputs\\mizan\\.mizan\\runs\\70bcff519f0b41269ebbb45ab2034afd\\candidate-02\\fixed_tests\\test_requirements.py\", line 8, in test_negative_and_custom_default\r\n    self.assertEqual(choose_timeout(-1), -1)\r\nAssertionError: 30 != -1\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.001s\r\n\r\nFAILED (failures=1)\r\n",
+              "output_truncated": false,
+              "duration_seconds": 0.312,
+              "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+              "name": "candidate-02_generated",
+              "suite": "fixed_tests",
+              "classification": "behavioral_failure"
+            }
+          ],
+          "diff": "--- a/settings.py\n+++ b/settings.py\n@@ -1,3 +1,3 @@\n def choose_timeout(value, default=30):\n     \"\"\"Use the default only when value is None. Zero disables waiting.\"\"\"\n-    return value or default\n+    return 0 if value == 0 else default\n",
+          "score": 0,
+          "rationale": "Audited deterministic candidate; this is a simulation, not model output"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "R1",
+          "text": "Use the default only when timeout is None; preserve zero and every explicit numeric value.",
+          "source": "user_issue",
+          "kind": "requested_behavior"
+        },
+        {
+          "id": "R2",
+          "text": "# Zero versus None\nUse the default only when the value is None. Preserve zero, negative, and positive values.\n",
+          "source": "original:README.md",
+          "kind": "fixture_contract"
+        }
+      ],
+      "limitations": [
+        "Executed checks are evidence, not a proof of program correctness.",
+        "This preview discovers standard-library unittest suites in tests/; other test frameworks and dependency installation are not automated.",
+        "Competition compatibility and model eligibility are unverified.",
+        "SIMULATION: deterministic fixture patches and tests; no model inference or model performance claim.",
+        "Audited fixture code executes on the host; this is explicitly not a sandbox."
+      ],
+      "duration_seconds": 4.203,
+      "tool_calls": 10,
+      "config": {
+        "provider": "simulation",
+        "policy": "selective",
+        "total_seconds": 90,
+        "tool_timeout_seconds": 15,
+        "max_tool_calls": 20,
+        "max_candidates": 2,
+        "max_output_bytes": 32768,
+        "model": "",
+        "endpoint": "",
+        "runner": "trusted_fixture"
+      },
+      "verification": {
+        "requested": true,
+        "policy": "selective",
+        "reason": "Behavioral assertion fails on original and is supported by fixture contract",
+        "qualified": true,
+        "sha256": "b72c7ebc571ef8cca06afdbe72ec14a27797c8d34fb66c1661592711224a320b",
+        "classification": "behavioral_failure",
+        "semantic_source": "fixture_contract",
+        "requirement_id": "R2",
+        "rationale": "Checks the documented fixture boundary contract"
+      },
+      "selection_rule": "Only candidates passing every existing check and every qualified added test are eligible. Ties prefer fewer changed diff lines, then the earlier candidate.",
+      "repository_hash": "1b46656a870b0b7b4a13240c3e3302f8fb2e83f2cbaed56172d7906cf6dcb870",
+      "provider": {
+        "status": "ready",
+        "mode": "SIMULATION",
+        "model": "deterministic-fixtures-v1",
+        "tool_calling": false,
+        "message": "Deterministic fixture simulator. No model inference or measured model performance."
+      }
+    },
+    "error": null,
+    "parent_id": null
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "queued",
+      "data": {},
+      "created_at": "2026-10-22T12:45:51.716389+00:00"
+    },
+    {
+      "seq": 2,
+      "type": "running",
+      "data": {
+        "mode": "SIMULATION"
+      },
+      "created_at": "2026-10-22T12:45:51.799997+00:00"
+    },
+    {
+      "seq": 3,
+      "type": "phase",
+      "data": {
+        "phase": "preparing",
+        "mode": "SIMULATION"
+      },
+      "created_at": "2026-10-22T12:45:52.159523+00:00"
+    },
+    {
+      "seq": 4,
+      "type": "provider",
+      "data": {
+        "status": "ready",
+        "mode": "SIMULATION",
+        "model": "deterministic-fixtures-v1",
+        "tool_calling": false,
+        "message": "Deterministic fixture simulator. No model inference or measured model performance."
+      },
+      "created_at": "2026-10-22T12:45:52.279219+00:00"
+    },
+    {
+      "seq": 5,
+      "type": "phase",
+      "data": {
+        "phase": "baseline"
+      },
+      "created_at": "2026-10-22T12:45:52.335791+00:00"
+    },
+    {
+      "seq": 6,
+      "type": "tool",
+      "data": {
+        "status": "finished",
+        "returncode": 0,
+        "output": "test_explicit_positive_preserved (tests.test_existing.ExistingTests.test_explicit_positive_preserved) ... ok\r\ntest_none_uses_default (tests.test_existing.ExistingTests.test_none_uses_default) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.001s\r\n\r\nOK\r\n",
+        "output_truncated": false,
+        "duration_seconds": 1.344,
+        "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+        "name": "original_existing",
+        "suite": "tests",
+        "classification": "passed"
+      },
+      "created_at": "2026-10-22T12:45:53.717840+00:00"
+    },
+    {
+      "seq": 7,
+      "type": "verification",
+      "data": {
+        "requested": true,
+        "policy": "selective",
+        "reason": "existing tests did not reproduce the issue",
+        "qualified": false
+      },
+      "created_at": "2026-10-22T12:45:53.765091+00:00"
+    },
+    {
+      "seq": 8,
+      "type": "phase",
+      "data": {
+        "phase": "qualifying_test"
+      },
+      "created_at": "2026-10-22T12:45:53.798195+00:00"
+    },
+    {
+      "seq": 9,
+      "type": "tool",
+      "data": {
+        "status": "finished",
+        "returncode": 1,
+        "output": "test_negative_and_custom_default (fixed_tests.test_requirements.RequirementTests.test_negative_and_custom_default) ... ok\r\ntest_zero_is_preserved (fixed_tests.test_requirements.RequirementTests.test_zero_is_preserved) ... FAIL\r\n\r\n======================================================================\r\nFAIL: test_zero_is_preserved (fixed_tests.test_requirements.RequirementTests.test_zero_is_preserved)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\dipoo\\Documents\\Codex\\2026-10-22\\mizan-2\\outputs\\mizan\\.mizan\\runs\\70bcff519f0b41269ebbb45ab2034afd\\qualification\\fixed_tests\\test_requirements.py\", line 6, in test_zero_is_preserved\r\n    self.assertEqual(choose_timeout(0), 0)\r\nAssertionError: 30 != 0\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.002s\r\n\r\nFAILED (failures=1)\r\n",
+        "output_truncated": false,
+        "duration_seconds": 0.953,
+        "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+        "name": "original_generated_qualification",
+        "suite": "fixed_tests",
+        "classification": "behavioral_failure"
+      },
+      "created_at": "2026-10-22T12:45:54.850282+00:00"
+    },
+    {
+      "seq": 10,
+      "type": "verification",
+      "data": {
+        "requested": true,
+        "policy": "selective",
+        "reason": "Behavioral assertion fails on original and is supported by fixture contract",
+        "qualified": true,
+        "sha256": "b72c7ebc571ef8cca06afdbe72ec14a27797c8d34fb66c1661592711224a320b",
+        "classification": "behavioral_failure",
+        "semantic_source": "fixture_contract",
+        "requirement_id": "R2",
+        "rationale": "Checks the documented fixture boundary contract"
+      },
+      "created_at": "2026-10-22T12:45:54.880589+00:00"
+    },
+    {
+      "seq": 11,
+      "type": "phase",
+      "data": {
+        "phase": "repairing",
+        "candidate": "candidate-01"
+      },
+      "created_at": "2026-10-22T12:45:54.902117+00:00"
+    },
+    {
+      "seq": 12,
+      "type": "phase",
+      "data": {
+        "phase": "verifying",
+        "candidate": "candidate-01"
+      },
+      "created_at": "2026-10-22T12:45:54.958654+00:00"
+    },
+    {
+      "seq": 13,
+      "type": "tool",
+      "data": {
+        "status": "finished",
+        "returncode": 0,
+        "output": "test_explicit_positive_preserved (tests.test_existing.ExistingTests.test_explicit_positive_preserved) ... ok\r\ntest_none_uses_default (tests.test_existing.ExistingTests.test_none_uses_default) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.000s\r\n\r\nOK\r\n",
+        "output_truncated": false,
+        "duration_seconds": 0.344,
+        "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+        "name": "candidate-01_existing",
+        "suite": "tests",
+        "classification": "passed"
+      },
+      "created_at": "2026-10-22T12:45:55.335197+00:00"
+    },
+    {
+      "seq": 14,
+      "type": "tool",
+      "data": {
+        "status": "finished",
+        "returncode": 0,
+        "output": "test_negative_and_custom_default (fixed_tests.test_requirements.RequirementTests.test_negative_and_custom_default) ... ok\r\ntest_zero_is_preserved (fixed_tests.test_requirements.RequirementTests.test_zero_is_preserved) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.000s\r\n\r\nOK\r\n",
+        "output_truncated": false,
+        "duration_seconds": 0.266,
+        "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+        "name": "candidate-01_generated",
+        "suite": "fixed_tests",
+        "classification": "passed"
+      },
+      "created_at": "2026-10-22T12:45:55.611190+00:00"
+    },
+    {
+      "seq": 15,
+      "type": "candidate",
+      "data": {
+        "id": "candidate-01",
+        "status": "passed_executed_checks",
+        "checks": [
+          {
+            "status": "finished",
+            "returncode": 0,
+            "output": "test_explicit_positive_preserved (tests.test_existing.ExistingTests.test_explicit_positive_preserved) ... ok\r\ntest_none_uses_default (tests.test_existing.ExistingTests.test_none_uses_default) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.000s\r\n\r\nOK\r\n",
+            "output_truncated": false,
+            "duration_seconds": 0.344,
+            "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+            "name": "candidate-01_existing",
+            "suite": "tests",
+            "classification": "passed"
+          },
+          {
+            "status": "finished",
+            "returncode": 0,
+            "output": "test_negative_and_custom_default (fixed_tests.test_requirements.RequirementTests.test_negative_and_custom_default) ... ok\r\ntest_zero_is_preserved (fixed_tests.test_requirements.RequirementTests.test_zero_is_preserved) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.000s\r\n\r\nOK\r\n",
+            "output_truncated": false,
+            "duration_seconds": 0.266,
+            "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+            "name": "candidate-01_generated",
+            "suite": "fixed_tests",
+            "classification": "passed"
+          }
+        ],
+        "diff": "--- a/settings.py\n+++ b/settings.py\n@@ -1,3 +1,3 @@\n def choose_timeout(value, default=30):\n     \"\"\"Use the default only when value is None. Zero disables waiting.\"\"\"\n-    return value or default\n+    return default if value is None else value\n",
+        "score": 2,
+        "rationale": "Audited deterministic candidate; this is a simulation, not model output"
+      },
+      "created_at": "2026-10-22T12:45:55.623598+00:00"
+    },
+    {
+      "seq": 16,
+      "type": "phase",
+      "data": {
+        "phase": "repairing",
+        "candidate": "candidate-02"
+      },
+      "created_at": "2026-10-22T12:45:55.638560+00:00"
+    },
+    {
+      "seq": 17,
+      "type": "phase",
+      "data": {
+        "phase": "verifying",
+        "candidate": "candidate-02"
+      },
+      "created_at": "2026-10-22T12:45:55.668311+00:00"
+    },
+    {
+      "seq": 18,
+      "type": "tool",
+      "data": {
+        "status": "finished",
+        "returncode": 1,
+        "output": "test_explicit_positive_preserved (tests.test_existing.ExistingTests.test_explicit_positive_preserved) ... FAIL\r\ntest_none_uses_default (tests.test_existing.ExistingTests.test_none_uses_default) ... ok\r\n\r\n======================================================================\r\nFAIL: test_explicit_positive_preserved (tests.test_existing.ExistingTests.test_explicit_positive_preserved)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\dipoo\\Documents\\Codex\\2026-10-22\\mizan-2\\outputs\\mizan\\.mizan\\runs\\70bcff519f0b41269ebbb45ab2034afd\\candidate-02\\tests\\test_existing.py\", line 8, in test_explicit_positive_preserved\r\n    self.assertEqual(choose_timeout(7), 7)\r\nAssertionError: 30 != 7\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.001s\r\n\r\nFAILED (failures=1)\r\n",
+        "output_truncated": false,
+        "duration_seconds": 0.297,
+        "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+        "name": "candidate-02_existing",
+        "suite": "tests",
+        "classification": "behavioral_failure"
+      },
+      "created_at": "2026-10-22T12:45:55.999677+00:00"
+    },
+    {
+      "seq": 19,
+      "type": "tool",
+      "data": {
+        "status": "finished",
+        "returncode": 1,
+        "output": "test_negative_and_custom_default (fixed_tests.test_requirements.RequirementTests.test_negative_and_custom_default) ... FAIL\r\ntest_zero_is_preserved (fixed_tests.test_requirements.RequirementTests.test_zero_is_preserved) ... ok\r\n\r\n======================================================================\r\nFAIL: test_negative_and_custom_default (fixed_tests.test_requirements.RequirementTests.test_negative_and_custom_default)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\dipoo\\Documents\\Codex\\2026-10-22\\mizan-2\\outputs\\mizan\\.mizan\\runs\\70bcff519f0b41269ebbb45ab2034afd\\candidate-02\\fixed_tests\\test_requirements.py\", line 8, in test_negative_and_custom_default\r\n    self.assertEqual(choose_timeout(-1), -1)\r\nAssertionError: 30 != -1\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.001s\r\n\r\nFAILED (failures=1)\r\n",
+        "output_truncated": false,
+        "duration_seconds": 0.312,
+        "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+        "name": "candidate-02_generated",
+        "suite": "fixed_tests",
+        "classification": "behavioral_failure"
+      },
+      "created_at": "2026-10-22T12:45:56.317573+00:00"
+    },
+    {
+      "seq": 20,
+      "type": "candidate",
+      "data": {
+        "id": "candidate-02",
+        "status": "rejected",
+        "checks": [
+          {
+            "status": "finished",
+            "returncode": 1,
+            "output": "test_explicit_positive_preserved (tests.test_existing.ExistingTests.test_explicit_positive_preserved) ... FAIL\r\ntest_none_uses_default (tests.test_existing.ExistingTests.test_none_uses_default) ... ok\r\n\r\n======================================================================\r\nFAIL: test_explicit_positive_preserved (tests.test_existing.ExistingTests.test_explicit_positive_preserved)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\dipoo\\Documents\\Codex\\2026-10-22\\mizan-2\\outputs\\mizan\\.mizan\\runs\\70bcff519f0b41269ebbb45ab2034afd\\candidate-02\\tests\\test_existing.py\", line 8, in test_explicit_positive_preserved\r\n    self.assertEqual(choose_timeout(7), 7)\r\nAssertionError: 30 != 7\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.001s\r\n\r\nFAILED (failures=1)\r\n",
+            "output_truncated": false,
+            "duration_seconds": 0.297,
+            "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+            "name": "candidate-02_existing",
+            "suite": "tests",
+            "classification": "behavioral_failure"
+          },
+          {
+            "status": "finished",
+            "returncode": 1,
+            "output": "test_negative_and_custom_default (fixed_tests.test_requirements.RequirementTests.test_negative_and_custom_default) ... FAIL\r\ntest_zero_is_preserved (fixed_tests.test_requirements.RequirementTests.test_zero_is_preserved) ... ok\r\n\r\n======================================================================\r\nFAIL: test_negative_and_custom_default (fixed_tests.test_requirements.RequirementTests.test_negative_and_custom_default)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\dipoo\\Documents\\Codex\\2026-10-22\\mizan-2\\outputs\\mizan\\.mizan\\runs\\70bcff519f0b41269ebbb45ab2034afd\\candidate-02\\fixed_tests\\test_requirements.py\", line 8, in test_negative_and_custom_default\r\n    self.assertEqual(choose_timeout(-1), -1)\r\nAssertionError: 30 != -1\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.001s\r\n\r\nFAILED (failures=1)\r\n",
+            "output_truncated": false,
+            "duration_seconds": 0.312,
+            "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+            "name": "candidate-02_generated",
+            "suite": "fixed_tests",
+            "classification": "behavioral_failure"
+          }
+        ],
+        "diff": "--- a/settings.py\n+++ b/settings.py\n@@ -1,3 +1,3 @@\n def choose_timeout(value, default=30):\n     \"\"\"Use the default only when value is None. Zero disables waiting.\"\"\"\n-    return value or default\n+    return 0 if value == 0 else default\n",
+        "score": 0,
+        "rationale": "Audited deterministic candidate; this is a simulation, not model output"
+      },
+      "created_at": "2026-10-22T12:45:56.329570+00:00"
+    },
+    {
+      "seq": 21,
+      "type": "completed",
+      "data": {
+        "status": "completed",
+        "selected_candidate": "candidate-01",
+        "message": "Run finished; inspect executed checks",
+        "duration_seconds": 4.203,
+        "tool_calls": 10
+      },
+      "created_at": "2026-10-22T12:45:56.351574+00:00"
+    }
+  ]
+}

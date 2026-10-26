@@ -1,0 +1,27 @@
+{
+  "release": "0.2.0",
+  "client_date": "2026-10-23",
+  "timezone": "Europe/Istanbul",
+  "python": {
+    "integrated_suite": {"passed": 72, "duration_seconds": 24.44, "warnings": 1},
+    "after_prompt_snapshot_fix": {"passed": 40, "duration_seconds": 20.90, "scope": ["test_inference_execution.py", "test_provider.py", "test_core.py"], "new_tests": 1},
+    "unique_passed_across_runs": 73,
+    "note": "Targeted reruns overlap the integrated suite. Do not add 72 and 40. HTTP servers are protocol test doubles, not models."
+  },
+  "frontend": {
+    "state_tests_passed": 5,
+    "production_build": "passed",
+    "browser_report": "ui/browser-regression-report.json",
+    "browser_checks_passed": 6,
+    "live_simulation_checks": 2,
+    "ui_protocol_fixture_checks": 4,
+    "javascript_errors": [],
+    "visual_review_widths": [1440, 390]
+  },
+  "sandbox": {"acceptance": "UNAVAILABLE", "exit_code": 2, "runtime_validated": false, "report": "sandbox-acceptance.json"},
+  "real_cli_missing_config": {"exit_code": 1, "fallback_used": false},
+  "qa_preview": {"stopped": true, "active_runs_at_shutdown": 0, "isolated_data_store": true},
+  "not_executed": ["Gemma inference", "Docker container acceptance checks", "official competition evaluator", "Linux", "cold dependency installation", "training"],
+  "previous_evaluation_repeated": false,
+  "archive_verification": "See external MIZAN-v0.2.0-VERIFICATION.json after packaging"
+}

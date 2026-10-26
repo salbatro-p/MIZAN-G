@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-25",
+  "status": "targeted_fixes_verified",
+  "scope": "UI fixtures and actual local HTTP transport only; no repair backend, model or Docker execution",
+  "unique_browser_scenarios_verified": 6,
+  "evidence": [
+    {
+      "report": "browser-review-fixes-report.json",
+      "result": "first three scenarios passed; subsequent keyboard chooser timed out",
+      "verified_checks": [
+        "Semantic classification badges, legacy conservative fallback, contradictory nonzero exit rejection, Arabic labels and 390px layout",
+        "Actual HTTP request that never sends headers times out; manual reconnect aborts stale refresh and restores the composer",
+        "Actual HTTP partial JSON body times out and aborts; scheduled polling recovers without page reload"
+      ],
+      "failure_preserved": "TimeoutError: page.waitForEvent: Timeout 30000ms exceeded while waiting for event \"filechooser\"\n=========================== logs ===========================\nwaiting for event \"filechooser\"\n============================================================"
+    },
+    {
+      "report": "browser-review-interactions-report.json",
+      "result": "passed targeted retry of keyboard scenario and the previously unexecuted POST scenarios",
+      "verified_checks": [
+        "Tab and Enter open the native file chooser; imported short budget saves; credential-bearing endpoint is rejected before browser persistence",
+        "A timed-out start reports an uncertain outcome, never auto-retries, and reuses its idempotency key on explicit retry",
+        "A timed-out retry keeps the same request_id for an explicit retry and does not silently submit another job"
+      ]
+    },
+    {
+      "report": "browser-review-classifications-report.json",
+      "result": "passed final classification check after adding no_verified_tests",
+      "verified_checks": [
+        "Semantic classification badges, legacy conservative fallback, contradictory nonzero exit rejection, Arabic labels and 390px layout"
+      ]
+    }
+  ],
+  "state_tests": {
+    "passed": 51,
+    "log": "reports/validation-v0.2.1/lab-state.log",
+    "final_classification_target_passed": 1,
+    "final_classification_log": "reports/validation-v0.2.1/lab-classification-final.log"
+  },
+  "build": {
+    "status": "passed",
+    "log": "reports/validation-v0.2.1/frontend-build.log"
+  },
+  "shared_configuration_cases": 43,
+  "limitation": "The first keyboard chooser timeout was not conclusively attributed. Its targeted rerun passed without a further product change; original failure evidence is retained."
+}

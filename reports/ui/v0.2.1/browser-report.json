@@ -1,0 +1,20 @@
+{
+  "mode": "SIMULATION",
+  "checks": [
+    "Desktop workspace renders against the live API",
+    "Start → actual fixture subprocesses → completed diff; browser refresh restores the same run",
+    "Checks, ordered events, and real JSON download work",
+    "Missing REAL endpoint is shown as a connection error",
+    "Cancel button stops a real fixture job and persists cancelled state",
+    "Two recorded runs compare in a keyboard-accessible dialog",
+    "Experiments display stored evidence with simulation labeling",
+    "390px mobile layout has no horizontal page overflow",
+    "Arabic RTL switches while repository paths remain LTR"
+  ],
+  "errors": [],
+  "status": "passed",
+  "run_ids": [
+    "ba59811c4c224d29b57fe7fddbdbe93b",
+    "1015460a32044a0f943136742833b5e2"
+  ]
+}

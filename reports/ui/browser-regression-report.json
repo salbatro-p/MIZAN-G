@@ -1,0 +1,17 @@
+{
+  "checks": [
+    "LIVE: Retry creates a new durable ID, preserves frozen config, links back to unchanged original",
+    "LIVE: Full patch is laid out as vertical lines with additions and removals visible",
+    "UI FIXTURE: cached provider success cannot enable a different saved model; equivalent trailing-slash endpoint matches",
+    "UI FIXTURE: Docker readiness follows the saved digest and the exact preflight request",
+    "UI FIXTURE: one-hour queue consumes zero displayed budget; active timer begins at persisted worker start",
+    "UI FIXTURE: updated run controls retain Arabic RTL and fit 390px viewport"
+  ],
+  "errors": [],
+  "distinction": "Retry uses the live simulation engine. Readiness and long queue states use explicit browser API fixtures; they do not validate Docker or model inference.",
+  "run_ids": [
+    "43383a8fc2f64a34935919e6f422c0e7",
+    "d52da9f672864f7a8245353fd1ef1fca"
+  ],
+  "status": "passed"
+}

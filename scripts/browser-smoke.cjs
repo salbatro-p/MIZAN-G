@@ -1,0 +1,95 @@
+/* Local integration QA. Requires Lab on localhost:8000 and an installed Edge. */
+const {chromium} = require('../web/node_modules/playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+async function main() {
+  const target = process.env.MIZAN_QA_URL || 'http://127.0.0.1:8000';
+  const output = process.env.MIZAN_QA_OUTPUT ? path.resolve(process.env.MIZAN_QA_OUTPUT) : path.resolve(__dirname, '../reports/ui');
+  fs.mkdirSync(output, {recursive: true});
+  const browser = await chromium.launch({channel: 'msedge', headless: true});
+  const context = await browser.newContext({viewport: {width: 1440, height: 1000}, acceptDownloads: true});
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  const report = {mode: 'SIMULATION', checks: [], errors};
+  try {
+    assert.equal((await page.goto(target)).status(), 200);
+    await page.getByRole('button', {name: 'Start repair', exact: true}).waitFor();
+    await page.screenshot({path: path.join(output, 'desktop.png'), fullPage: true});
+    report.checks.push('Desktop workspace renders against the live API');
+    const created = page.waitForResponse(r => r.url().endsWith('/api/runs') && r.request().method() === 'POST');
+    await page.getByRole('button', {name: 'Start repair', exact: true}).click();
+    const run = await (await created).json();
+    await page.waitForFunction(async id => (await (await fetch('/api/runs/' + id)).json()).status === 'completed', run.id, {timeout: 30000});
+    await page.locator('.run-heading .status-completed').waitFor();
+    assert.match(await page.locator('.diff').innerText(), /return default if value is None else value/);
+    await page.reload();
+    await page.locator('.run-heading .status-completed').waitFor();
+    assert.match(await page.locator('.diff').innerText(), /return default if value is None else value/);
+    report.checks.push('Start → actual fixture subprocesses → completed diff; browser refresh restores the same run');
+    await page.screenshot({path: path.join(output, 'run-details.png'), fullPage: true});
+    await page.getByRole('tab', {name: /^Checks/}).click();
+    assert.equal(await page.locator('.check-card').count(), 6);
+    await page.getByRole('tab', {name: /^Events/}).click();
+    await page.locator('.event-item').first().waitFor();
+    const downloaded = page.waitForEvent('download');
+    await page.getByRole('link', {name: 'Export JSON', exact: true}).click();
+    const download = await downloaded;
+    const downloadedText = fs.readFileSync(await download.path(), 'utf8');
+    assert.equal(JSON.parse(downloadedText).run.id, run.id);
+    report.checks.push('Checks, ordered events, and real JSON download work');
+    await page.locator('nav').getByRole('button', {name: 'Settings', exact: true}).click();
+    await page.getByRole('button', {name: 'Check model connection'}).click();
+    await page.getByRole('alert').filter({hasText: 'requires an explicit endpoint'}).waitFor();
+    report.checks.push('Missing REAL endpoint is shown as a connection error');
+    await page.getByLabel('Maximum candidates', {exact: true}).fill('10');
+    await page.getByLabel('Maximum tool calls', {exact: true}).fill('100');
+    await page.getByRole('button', {name: 'Save settings', exact: true}).click();
+    await page.locator('.topbar').getByRole('button', {name: /New repair run/}).click();
+    const secondCreated = page.waitForResponse(r => r.url().endsWith('/api/runs') && r.request().method() === 'POST');
+    await page.getByRole('button', {name: 'Start repair', exact: true}).click();
+    const second = await (await secondCreated).json();
+    await page.getByRole('button', {name: 'Cancel run', exact: true}).click();
+    await page.waitForFunction(async id => (await (await fetch('/api/runs/' + id)).json()).status === 'cancelled', second.id, {timeout: 30000});
+    await page.locator('.run-heading .status-cancelled').waitFor();
+    report.checks.push('Cancel button stops a real fixture job and persists cancelled state');
+    await page.locator('nav').getByRole('button', {name: /^Runs/}).click();
+    await page.locator('tbody input[type=checkbox]').nth(0).check();
+    await page.locator('tbody input[type=checkbox]').nth(1).check();
+    await page.getByRole('button', {name: 'Compare', exact: true}).click();
+    await page.locator('dialog[open]').waitFor();
+    assert.equal(await page.locator('.comparison-columns>section').count(), 2);
+    await page.getByRole('button', {name: 'Close', exact: true}).click();
+    report.checks.push('Two recorded runs compare in a keyboard-accessible dialog');
+    await page.locator('nav').getByRole('button', {name: 'Experiments', exact: true}).click();
+    assert.ok((await page.locator('main').innerText()).includes('SIMULATION'));
+    report.checks.push('Experiments display stored evidence with simulation labeling');
+    await page.locator('.topbar').getByRole('button', {name: /New repair run/}).click();
+    await page.setViewportSize({width: 390, height: 844});
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({path: path.join(output, 'mobile.png'), fullPage: true});
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Mobile page must not overflow');
+    report.checks.push('390px mobile layout has no horizontal page overflow');
+    await page.setViewportSize({width: 1440, height: 1000});
+    await page.getByRole('button', {name: 'العربية', exact: true}).click();
+    await page.waitForFunction(() => document.documentElement.dir === 'rtl');
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({path: path.join(output, 'arabic.png'), fullPage: true});
+    assert.equal(await page.locator('.repository-path').getAttribute('dir'), 'ltr');
+    report.checks.push('Arabic RTL switches while repository paths remain LTR');
+    assert.deepEqual(errors, []);
+    report.status = 'passed';
+    report.run_ids = [run.id, second.id];
+  } catch (error) {
+    report.status = 'failed'; report.failure = String(error);
+    await page.screenshot({path: path.join(output, 'failure.png'), fullPage: true});
+    throw error;
+  } finally {
+    fs.writeFileSync(path.join(output, 'browser-report.json'), JSON.stringify(report, null, 2));
+    await browser.close();
+    console.log(JSON.stringify(report, null, 2));
+  }
+}
+main().catch(error => { console.error(error); process.exitCode = 1; });

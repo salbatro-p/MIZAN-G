@@ -1,0 +1,7 @@
+# Preserve the verified source and historical evidence byte for byte.
+* -text
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.woff2 binary

@@ -1,0 +1,16 @@
+{
+  "created_at": "2026-10-23T06:00:08.349595+00:00",
+  "status": "UNAVAILABLE",
+  "preflight": {
+    "available": false,
+    "runtime_available": false,
+    "status": "docker_unavailable",
+    "image": "",
+    "image_id": null,
+    "message": "Docker CLI is unavailable; no host fallback is permitted.",
+    "runtime_validated": false
+  },
+  "checks": {},
+  "runtime_validated": false,
+  "scope": "Finite acceptance probes on this host/image; not a proof against all escapes."
+}

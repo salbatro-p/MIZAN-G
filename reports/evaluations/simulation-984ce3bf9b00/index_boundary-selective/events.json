@@ -1,0 +1,251 @@
+[
+  {
+    "type": "phase",
+    "data": {
+      "phase": "preparing",
+      "mode": "SIMULATION"
+    }
+  },
+  {
+    "type": "provider",
+    "data": {
+      "status": "ready",
+      "mode": "SIMULATION",
+      "model": "deterministic-fixtures-v1",
+      "tool_calling": false,
+      "message": "Deterministic fixture simulator. No model inference or measured model performance."
+    }
+  },
+  {
+    "type": "phase",
+    "data": {
+      "phase": "baseline"
+    }
+  },
+  {
+    "type": "tool",
+    "data": {
+      "status": "finished",
+      "returncode": 0,
+      "output": "test_first_and_last (tests.test_existing.ExistingTests.test_first_and_last) ... ok\r\ntest_negative (tests.test_existing.ExistingTests.test_negative) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.000s\r\n\r\nOK\r\n",
+      "output_truncated": false,
+      "duration_seconds": 0.172,
+      "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+      "name": "original_existing",
+      "suite": "tests",
+      "classification": "passed"
+    }
+  },
+  {
+    "type": "verification",
+    "data": {
+      "requested": true,
+      "policy": "selective",
+      "decision_reason": "existing tests did not reproduce the issue",
+      "qualified": true,
+      "sha256": "702aaeff7ef8b14379624f9afb1a17cfec3c655d701337922bb2014a8abf35bf",
+      "classification": "behavioral_failure",
+      "semantic_source": "fixture_contract",
+      "reason": "Behavioral assertion fails on original and is supported by fixture contract",
+      "requirement_id": "R2",
+      "rationale": "Checks the documented fixture boundary contract"
+    }
+  },
+  {
+    "type": "phase",
+    "data": {
+      "phase": "qualifying_test"
+    }
+  },
+  {
+    "type": "tool",
+    "data": {
+      "status": "finished",
+      "returncode": 1,
+      "output": "test_empty (fixed_tests.test_requirements.RequirementTests.test_empty) ... FAIL\r\ntest_upper_boundary (fixed_tests.test_requirements.RequirementTests.test_upper_boundary) ... FAIL\r\n\r\n======================================================================\r\nFAIL: test_empty (fixed_tests.test_requirements.RequirementTests.test_empty)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\dipoo\\Documents\\Codex\\2026-10-22\\mizan-2\\outputs\\mizan\\reports\\evaluations\\simulation-984ce3bf9b00\\index_boundary-selective\\qualification\\fixed_tests\\test_requirements.py\", line 13, in test_empty\r\n    result = get_item([], 0)\r\n             ^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\dipoo\\Documents\\Codex\\2026-10-22\\mizan-2\\outputs\\mizan\\reports\\evaluations\\simulation-984ce3bf9b00\\index_boundary-selective\\qualification\\sequence.py\", line 4, in get_item\r\n    return items[index]\r\n           ~~~~~^^^^^^^\r\nIndexError: list index out of range\r\n\r\nDuring handling of the above exception, another exception occurred:\r\n\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\dipoo\\Documents\\Codex\\2026-10-22\\mizan-2\\outputs\\mizan\\reports\\evaluations\\simulation-984ce3bf9b00\\index_boundary-selective\\qualification\\fixed_tests\\test_requirements.py\", line 15, in test_empty\r\n    self.fail(\"empty input must return None\")\r\nAssertionError: empty input must return None\r\n\r\n======================================================================\r\nFAIL: test_upper_boundary (fixed_tests.test_requirements.RequirementTests.test_upper_boundary)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\dipoo\\Documents\\Codex\\2026-10-22\\mizan-2\\outputs\\mizan\\reports\\evaluations\\simulation-984ce3bf9b00\\index_boundary-selective\\qualification\\fixed_tests\\test_requirements.py\", line 7, in test_upper_boundary\r\n    result = get_item([10], 1)\r\n             ^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\dipoo\\Documents\\Codex\\2026-10-22\\mizan-2\\outputs\\mizan\\reports\\evaluations\\simulation-984ce3bf9b00\\index_boundary-selective\\qualification\\sequence.py\", line 4, in get_item\r\n    return items[index]\r\n           ~~~~~^^^^^^^\r\nIndexError: list index out of range\r\n\r\nDuring handling of the above exception, another exception occurred:\r\n\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\dipoo\\Documents\\Codex\\2026-10-22\\mizan-2\\outputs\\mizan\\reports\\evaluations\\simulation-984ce3bf9b00\\index_boundary-selective\\qualification\\fixed_tests\\test_requirements.py\", line 9, in test_upper_boundary\r\n    self.fail(\"index equal to length must return None\")\r\nAssertionError: index equal to length must return None\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.001s\r\n\r\nFAILED (failures=2)\r\n",
+      "output_truncated": false,
+      "duration_seconds": 0.156,
+      "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+      "name": "original_generated_qualification",
+      "suite": "fixed_tests",
+      "classification": "behavioral_failure"
+    }
+  },
+  {
+    "type": "verification",
+    "data": {
+      "requested": true,
+      "policy": "selective",
+      "decision_reason": "existing tests did not reproduce the issue",
+      "qualified": true,
+      "sha256": "702aaeff7ef8b14379624f9afb1a17cfec3c655d701337922bb2014a8abf35bf",
+      "classification": "behavioral_failure",
+      "semantic_source": "fixture_contract",
+      "reason": "Behavioral assertion fails on original and is supported by fixture contract",
+      "requirement_id": "R2",
+      "rationale": "Checks the documented fixture boundary contract"
+    }
+  },
+  {
+    "type": "phase",
+    "data": {
+      "phase": "repairing",
+      "candidate": "candidate-01"
+    }
+  },
+  {
+    "type": "phase",
+    "data": {
+      "phase": "verifying",
+      "candidate": "candidate-01"
+    }
+  },
+  {
+    "type": "tool",
+    "data": {
+      "status": "finished",
+      "returncode": 0,
+      "output": "test_first_and_last (tests.test_existing.ExistingTests.test_first_and_last) ... ok\r\ntest_negative (tests.test_existing.ExistingTests.test_negative) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.000s\r\n\r\nOK\r\n",
+      "output_truncated": false,
+      "duration_seconds": 0.156,
+      "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+      "name": "candidate-01_existing",
+      "suite": "tests",
+      "classification": "passed"
+    }
+  },
+  {
+    "type": "tool",
+    "data": {
+      "status": "finished",
+      "returncode": 0,
+      "output": "test_empty (fixed_tests.test_requirements.RequirementTests.test_empty) ... ok\r\ntest_upper_boundary (fixed_tests.test_requirements.RequirementTests.test_upper_boundary) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.000s\r\n\r\nOK\r\n",
+      "output_truncated": false,
+      "duration_seconds": 0.187,
+      "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+      "name": "candidate-01_generated",
+      "suite": "fixed_tests",
+      "classification": "passed"
+    }
+  },
+  {
+    "type": "candidate",
+    "data": {
+      "id": "candidate-01",
+      "status": "passed_executed_checks",
+      "checks": [
+        {
+          "status": "finished",
+          "returncode": 0,
+          "output": "test_first_and_last (tests.test_existing.ExistingTests.test_first_and_last) ... ok\r\ntest_negative (tests.test_existing.ExistingTests.test_negative) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.000s\r\n\r\nOK\r\n",
+          "output_truncated": false,
+          "duration_seconds": 0.156,
+          "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+          "name": "candidate-01_existing",
+          "suite": "tests",
+          "classification": "passed"
+        },
+        {
+          "status": "finished",
+          "returncode": 0,
+          "output": "test_empty (fixed_tests.test_requirements.RequirementTests.test_empty) ... ok\r\ntest_upper_boundary (fixed_tests.test_requirements.RequirementTests.test_upper_boundary) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.000s\r\n\r\nOK\r\n",
+          "output_truncated": false,
+          "duration_seconds": 0.187,
+          "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+          "name": "candidate-01_generated",
+          "suite": "fixed_tests",
+          "classification": "passed"
+        }
+      ],
+      "diff": "--- a/sequence.py\n+++ b/sequence.py\n@@ -1,5 +1,5 @@\n def get_item(items, index):\n     \"\"\"Return the item for 0 <= index < len(items), otherwise None.\"\"\"\n-    if 0 <= index <= len(items):\n+    if 0 <= index < len(items):\n         return items[index]\n     return None\n",
+      "score": 2,
+      "rationale": "Audited deterministic candidate; this is a simulation, not model output"
+    }
+  },
+  {
+    "type": "phase",
+    "data": {
+      "phase": "repairing",
+      "candidate": "candidate-02"
+    }
+  },
+  {
+    "type": "phase",
+    "data": {
+      "phase": "verifying",
+      "candidate": "candidate-02"
+    }
+  },
+  {
+    "type": "tool",
+    "data": {
+      "status": "finished",
+      "returncode": 1,
+      "output": "test_first_and_last (tests.test_existing.ExistingTests.test_first_and_last) ... FAIL\r\ntest_negative (tests.test_existing.ExistingTests.test_negative) ... ok\r\n\r\n======================================================================\r\nFAIL: test_first_and_last (tests.test_existing.ExistingTests.test_first_and_last)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\dipoo\\Documents\\Codex\\2026-10-22\\mizan-2\\outputs\\mizan\\reports\\evaluations\\simulation-984ce3bf9b00\\index_boundary-selective\\candidate-02\\tests\\test_existing.py\", line 6, in test_first_and_last\r\n    self.assertEqual(get_item([10, 20], 0), 10)\r\nAssertionError: None != 10\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.001s\r\n\r\nFAILED (failures=1)\r\n",
+      "output_truncated": false,
+      "duration_seconds": 0.172,
+      "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+      "name": "candidate-02_existing",
+      "suite": "tests",
+      "classification": "behavioral_failure"
+    }
+  },
+  {
+    "type": "tool",
+    "data": {
+      "status": "finished",
+      "returncode": 0,
+      "output": "test_empty (fixed_tests.test_requirements.RequirementTests.test_empty) ... ok\r\ntest_upper_boundary (fixed_tests.test_requirements.RequirementTests.test_upper_boundary) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.000s\r\n\r\nOK\r\n",
+      "output_truncated": false,
+      "duration_seconds": 0.172,
+      "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+      "name": "candidate-02_generated",
+      "suite": "fixed_tests",
+      "classification": "passed"
+    }
+  },
+  {
+    "type": "candidate",
+    "data": {
+      "id": "candidate-02",
+      "status": "rejected",
+      "checks": [
+        {
+          "status": "finished",
+          "returncode": 1,
+          "output": "test_first_and_last (tests.test_existing.ExistingTests.test_first_and_last) ... FAIL\r\ntest_negative (tests.test_existing.ExistingTests.test_negative) ... ok\r\n\r\n======================================================================\r\nFAIL: test_first_and_last (tests.test_existing.ExistingTests.test_first_and_last)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\dipoo\\Documents\\Codex\\2026-10-22\\mizan-2\\outputs\\mizan\\reports\\evaluations\\simulation-984ce3bf9b00\\index_boundary-selective\\candidate-02\\tests\\test_existing.py\", line 6, in test_first_and_last\r\n    self.assertEqual(get_item([10, 20], 0), 10)\r\nAssertionError: None != 10\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.001s\r\n\r\nFAILED (failures=1)\r\n",
+          "output_truncated": false,
+          "duration_seconds": 0.172,
+          "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+          "name": "candidate-02_existing",
+          "suite": "tests",
+          "classification": "behavioral_failure"
+        },
+        {
+          "status": "finished",
+          "returncode": 0,
+          "output": "test_empty (fixed_tests.test_requirements.RequirementTests.test_empty) ... ok\r\ntest_upper_boundary (fixed_tests.test_requirements.RequirementTests.test_upper_boundary) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.000s\r\n\r\nOK\r\n",
+          "output_truncated": false,
+          "duration_seconds": 0.172,
+          "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+          "name": "candidate-02_generated",
+          "suite": "fixed_tests",
+          "classification": "passed"
+        }
+      ],
+      "diff": "--- a/sequence.py\n+++ b/sequence.py\n@@ -1,5 +1,5 @@\n def get_item(items, index):\n     \"\"\"Return the item for 0 <= index < len(items), otherwise None.\"\"\"\n-    if 0 <= index <= len(items):\n+    if 0 < index < len(items):\n         return items[index]\n     return None\n",
+      "score": 1,
+      "rationale": "Audited deterministic candidate; this is a simulation, not model output"
+    }
+  },
+  {
+    "type": "completed",
+    "data": {
+      "status": "completed",
+      "selected_candidate": "candidate-01",
+      "message": "Run finished; inspect executed checks",
+      "duration_seconds": 1.141,
+      "tool_calls": 10
+    }
+  }
+]

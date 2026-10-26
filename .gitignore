@@ -1,0 +1,32 @@
+# Local Python environment and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Local credentials and user data
+.env
+.env.*
+!.env.example
+.mizan/
+*.sqlite*
+*.db
+
+# Frontend dependencies and generated output
+node_modules/
+web/dist/
+.npm-cache/
+*.tsbuildinfo
+
+# Scratch, archives, editors and operating-system files
+work/
+*.zip
+*.log
+!reports/validation-v0.2.1/*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

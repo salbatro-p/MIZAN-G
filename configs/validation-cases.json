@@ -1,0 +1,335 @@
+[
+  {
+    "name": "default configuration",
+    "input": {},
+    "valid": true,
+    "normalized": {
+      "total_seconds": 90,
+      "runner": "trusted_fixture",
+      "docker_image": ""
+    }
+  },
+  {
+    "name": "tool maximum may exceed remaining total budget",
+    "input": {
+      "total_seconds": 1,
+      "tool_timeout_seconds": 15
+    },
+    "valid": true,
+    "normalized": {
+      "total_seconds": 1,
+      "tool_timeout_seconds": 15
+    }
+  },
+  {
+    "name": "upper case Docker tag",
+    "input": {
+      "runner": "docker",
+      "docker_image": "python:ReviewTag@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "valid": true
+  },
+  {
+    "name": "registry port and namespaced digest",
+    "input": {
+      "runner": "docker",
+      "docker_image": "localhost:5000/team/python:Review_1@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "valid": true
+  },
+  {
+    "name": "strip trailing endpoint slash",
+    "input": {
+      "endpoint": "http://127.0.0.1:8001/v1///"
+    },
+    "valid": true,
+    "normalized": {
+      "endpoint": "http://127.0.0.1:8001/v1"
+    }
+  },
+  {
+    "name": "Pydantic numeric JSON strings",
+    "input": {
+      "total_seconds": "1e1",
+      "max_tool_calls": "1_0",
+      "max_candidates": "2.0"
+    },
+    "valid": true,
+    "normalized": {
+      "total_seconds": 10,
+      "max_tool_calls": 10,
+      "max_candidates": 2
+    }
+  },
+  {
+    "name": "Pydantic true numeric coercion",
+    "input": {
+      "total_seconds": true,
+      "max_candidates": true
+    },
+    "valid": true,
+    "normalized": {
+      "total_seconds": 1,
+      "max_candidates": 1
+    }
+  },
+  {
+    "name": "fractional total allowance",
+    "input": {
+      "total_seconds": 0.5
+    },
+    "valid": true
+  },
+  {
+    "name": "credentials rejected",
+    "input": {
+      "endpoint": "http://user:password@localhost:8001/v1"
+    },
+    "valid": false
+  },
+  {
+    "name": "query rejected",
+    "input": {
+      "endpoint": "https://example.test/v1?key=secret"
+    },
+    "valid": false
+  },
+  {
+    "name": "fragment rejected",
+    "input": {
+      "endpoint": "https://example.test/v1#secret"
+    },
+    "valid": false
+  },
+  {
+    "name": "non HTTP scheme rejected",
+    "input": {
+      "endpoint": "file:///tmp/model"
+    },
+    "valid": false
+  },
+  {
+    "name": "relative URL rejected",
+    "input": {
+      "endpoint": "/v1"
+    },
+    "valid": false
+  },
+  {
+    "name": "Docker image required",
+    "input": {
+      "runner": "docker"
+    },
+    "valid": false
+  },
+  {
+    "name": "mutable Docker image rejected",
+    "input": {
+      "runner": "docker",
+      "docker_image": "python:3.12-slim"
+    },
+    "valid": false
+  },
+  {
+    "name": "upper case Docker repository rejected",
+    "input": {
+      "docker_image": "Python@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "valid": false
+  },
+  {
+    "name": "short digest rejected",
+    "input": {
+      "docker_image": "python@sha256:abc"
+    },
+    "valid": false
+  },
+  {
+    "name": "extra field rejected",
+    "input": {
+      "constructor": "unexpected"
+    },
+    "valid": false
+  },
+  {
+    "name": "model length bounded",
+    "input": {
+      "model": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "valid": false
+  },
+  {
+    "name": "endpoint length bounded",
+    "input": {
+      "endpoint": "http://example.test/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "valid": false
+  },
+  {
+    "name": "image length bounded",
+    "input": {
+      "docker_image": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "valid": false
+  },
+  {
+    "name": "zero budget rejected",
+    "input": {
+      "total_seconds": 0
+    },
+    "valid": false
+  },
+  {
+    "name": "null budget rejected",
+    "input": {
+      "total_seconds": null
+    },
+    "valid": false
+  },
+  {
+    "name": "false coerces to invalid zero",
+    "input": {
+      "total_seconds": false
+    },
+    "valid": false
+  },
+  {
+    "name": "budget maximum enforced",
+    "input": {
+      "total_seconds": 3601
+    },
+    "valid": false
+  },
+  {
+    "name": "tool timeout maximum enforced",
+    "input": {
+      "tool_timeout_seconds": 601
+    },
+    "valid": false
+  },
+  {
+    "name": "fractional call count rejected",
+    "input": {
+      "max_tool_calls": 1.5
+    },
+    "valid": false
+  },
+  {
+    "name": "integer scientific string rejected",
+    "input": {
+      "max_tool_calls": "1e1"
+    },
+    "valid": false
+  },
+  {
+    "name": "empty numeric string rejected",
+    "input": {
+      "total_seconds": ""
+    },
+    "valid": false
+  },
+  {
+    "name": "hexadecimal numeric string rejected",
+    "input": {
+      "total_seconds": "0x10"
+    },
+    "valid": false
+  },
+  {
+    "name": "output minimum enforced",
+    "input": {
+      "max_output_bytes": 1023
+    },
+    "valid": false
+  },
+  {
+    "name": "output maximum enforced",
+    "input": {
+      "max_output_bytes": 1048577
+    },
+    "valid": false
+  },
+  {
+    "name": "maximum candidate count enforced",
+    "input": {
+      "max_candidates": 11
+    },
+    "valid": false
+  },
+  {
+    "name": "unknown policy rejected",
+    "input": {
+      "policy": "automatic"
+    },
+    "valid": false
+  },
+  {
+    "name": "URL without authority delimiter rejected",
+    "input": {
+      "endpoint": "http:example.test"
+    },
+    "valid": false
+  },
+  {
+    "name": "URL with empty authority rejected",
+    "input": {
+      "endpoint": "http:///example.test"
+    },
+    "valid": false
+  },
+  {
+    "name": "URL authority with backslash rejected",
+    "input": {
+      "endpoint": "http:\\example.test"
+    },
+    "valid": false
+  },
+  {
+    "name": "float underscore follows Pydantic parser",
+    "input": {
+      "total_seconds": "+_1"
+    },
+    "valid": true,
+    "normalized": {
+      "total_seconds": 1
+    }
+  },
+  {
+    "name": "fraction underscore follows Pydantic parser",
+    "input": {
+      "total_seconds": "1._0"
+    },
+    "valid": true,
+    "normalized": {
+      "total_seconds": 1
+    }
+  },
+  {
+    "name": "integer sign underscore rejected",
+    "input": {
+      "max_tool_calls": "+_1"
+    },
+    "valid": false
+  },
+  {
+    "name": "integer fraction underscore rejected",
+    "input": {
+      "max_tool_calls": "1._0"
+    },
+    "valid": false
+  },
+  {
+    "name": "integer trailing point rejected",
+    "input": {
+      "max_tool_calls": "1."
+    },
+    "valid": false
+  },
+  {
+    "name": "double underscore rejected",
+    "input": {
+      "total_seconds": "1__0"
+    },
+    "valid": false
+  }
+]

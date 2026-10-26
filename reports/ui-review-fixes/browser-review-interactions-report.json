@@ -1,0 +1,10 @@
+{
+  "distinction": "Offline UI/transport fixtures with a temporary local HTTP server. No repair engine, model inference, or Docker execution.",
+  "checks": [
+    "Tab and Enter open the native file chooser; imported short budget saves; credential-bearing endpoint is rejected before browser persistence",
+    "A timed-out start reports an uncertain outcome, never auto-retries, and reuses its idempotency key on explicit retry",
+    "A timed-out retry keeps the same request_id for an explicit retry and does not silently submit another job"
+  ],
+  "errors": [],
+  "status": "passed"
+}

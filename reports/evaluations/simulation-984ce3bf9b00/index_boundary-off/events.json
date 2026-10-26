@@ -1,0 +1,160 @@
+[
+  {
+    "type": "phase",
+    "data": {
+      "phase": "preparing",
+      "mode": "SIMULATION"
+    }
+  },
+  {
+    "type": "provider",
+    "data": {
+      "status": "ready",
+      "mode": "SIMULATION",
+      "model": "deterministic-fixtures-v1",
+      "tool_calling": false,
+      "message": "Deterministic fixture simulator. No model inference or measured model performance."
+    }
+  },
+  {
+    "type": "phase",
+    "data": {
+      "phase": "baseline"
+    }
+  },
+  {
+    "type": "tool",
+    "data": {
+      "status": "finished",
+      "returncode": 0,
+      "output": "test_first_and_last (tests.test_existing.ExistingTests.test_first_and_last) ... ok\r\ntest_negative (tests.test_existing.ExistingTests.test_negative) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.000s\r\n\r\nOK\r\n",
+      "output_truncated": false,
+      "duration_seconds": 0.188,
+      "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+      "name": "original_existing",
+      "suite": "tests",
+      "classification": "passed"
+    }
+  },
+  {
+    "type": "verification",
+    "data": {
+      "requested": false,
+      "policy": "off",
+      "decision_reason": "Policy off: existing tests remain mandatory",
+      "qualified": false
+    }
+  },
+  {
+    "type": "phase",
+    "data": {
+      "phase": "repairing",
+      "candidate": "candidate-01"
+    }
+  },
+  {
+    "type": "phase",
+    "data": {
+      "phase": "verifying",
+      "candidate": "candidate-01"
+    }
+  },
+  {
+    "type": "tool",
+    "data": {
+      "status": "finished",
+      "returncode": 0,
+      "output": "test_first_and_last (tests.test_existing.ExistingTests.test_first_and_last) ... ok\r\ntest_negative (tests.test_existing.ExistingTests.test_negative) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.000s\r\n\r\nOK\r\n",
+      "output_truncated": false,
+      "duration_seconds": 0.172,
+      "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+      "name": "candidate-01_existing",
+      "suite": "tests",
+      "classification": "passed"
+    }
+  },
+  {
+    "type": "candidate",
+    "data": {
+      "id": "candidate-01",
+      "status": "passed_executed_checks",
+      "checks": [
+        {
+          "status": "finished",
+          "returncode": 0,
+          "output": "test_first_and_last (tests.test_existing.ExistingTests.test_first_and_last) ... ok\r\ntest_negative (tests.test_existing.ExistingTests.test_negative) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.000s\r\n\r\nOK\r\n",
+          "output_truncated": false,
+          "duration_seconds": 0.172,
+          "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+          "name": "candidate-01_existing",
+          "suite": "tests",
+          "classification": "passed"
+        }
+      ],
+      "diff": "--- a/sequence.py\n+++ b/sequence.py\n@@ -1,5 +1,5 @@\n def get_item(items, index):\n     \"\"\"Return the item for 0 <= index < len(items), otherwise None.\"\"\"\n-    if 0 <= index <= len(items):\n+    if 0 <= index < len(items):\n         return items[index]\n     return None\n",
+      "score": 1,
+      "rationale": "Audited deterministic candidate; this is a simulation, not model output"
+    }
+  },
+  {
+    "type": "phase",
+    "data": {
+      "phase": "repairing",
+      "candidate": "candidate-02"
+    }
+  },
+  {
+    "type": "phase",
+    "data": {
+      "phase": "verifying",
+      "candidate": "candidate-02"
+    }
+  },
+  {
+    "type": "tool",
+    "data": {
+      "status": "finished",
+      "returncode": 1,
+      "output": "test_first_and_last (tests.test_existing.ExistingTests.test_first_and_last) ... FAIL\r\ntest_negative (tests.test_existing.ExistingTests.test_negative) ... ok\r\n\r\n======================================================================\r\nFAIL: test_first_and_last (tests.test_existing.ExistingTests.test_first_and_last)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\dipoo\\Documents\\Codex\\2026-10-22\\mizan-2\\outputs\\mizan\\reports\\evaluations\\simulation-984ce3bf9b00\\index_boundary-off\\candidate-02\\tests\\test_existing.py\", line 6, in test_first_and_last\r\n    self.assertEqual(get_item([10, 20], 0), 10)\r\nAssertionError: None != 10\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.001s\r\n\r\nFAILED (failures=1)\r\n",
+      "output_truncated": false,
+      "duration_seconds": 0.219,
+      "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+      "name": "candidate-02_existing",
+      "suite": "tests",
+      "classification": "behavioral_failure"
+    }
+  },
+  {
+    "type": "candidate",
+    "data": {
+      "id": "candidate-02",
+      "status": "rejected",
+      "checks": [
+        {
+          "status": "finished",
+          "returncode": 1,
+          "output": "test_first_and_last (tests.test_existing.ExistingTests.test_first_and_last) ... FAIL\r\ntest_negative (tests.test_existing.ExistingTests.test_negative) ... ok\r\n\r\n======================================================================\r\nFAIL: test_first_and_last (tests.test_existing.ExistingTests.test_first_and_last)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\dipoo\\Documents\\Codex\\2026-10-22\\mizan-2\\outputs\\mizan\\reports\\evaluations\\simulation-984ce3bf9b00\\index_boundary-off\\candidate-02\\tests\\test_existing.py\", line 6, in test_first_and_last\r\n    self.assertEqual(get_item([10, 20], 0), 10)\r\nAssertionError: None != 10\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.001s\r\n\r\nFAILED (failures=1)\r\n",
+          "output_truncated": false,
+          "duration_seconds": 0.219,
+          "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+          "name": "candidate-02_existing",
+          "suite": "tests",
+          "classification": "behavioral_failure"
+        }
+      ],
+      "diff": "--- a/sequence.py\n+++ b/sequence.py\n@@ -1,5 +1,5 @@\n def get_item(items, index):\n     \"\"\"Return the item for 0 <= index < len(items), otherwise None.\"\"\"\n-    if 0 <= index <= len(items):\n+    if 0 < index < len(items):\n         return items[index]\n     return None\n",
+      "score": 0,
+      "rationale": "Audited deterministic candidate; this is a simulation, not model output"
+    }
+  },
+  {
+    "type": "completed",
+    "data": {
+      "status": "completed",
+      "selected_candidate": "candidate-01",
+      "message": "Run finished; inspect executed checks",
+      "duration_seconds": 0.641,
+      "tool_calls": 6
+    }
+  }
+]

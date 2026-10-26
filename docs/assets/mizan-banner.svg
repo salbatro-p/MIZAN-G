@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="280" viewBox="0 0 1100 280" role="img" aria-labelledby="title desc">
+  <title id="title">MIZAN — Repair with evidence</title>
+  <desc id="desc">MIZAN local Python repair workbench, with teal branding on a graphite background.</desc>
+  <rect width="1100" height="280" rx="22" fill="#0f171b"/>
+  <path d="M0 230H1100M780 0V280" stroke="#23383d"/>
+  <rect x="66" y="68" width="108" height="108" rx="28" fill="#163b36"/>
+  <path d="M90 148V98l30 26 30-26v50M120 124v32" fill="none" stroke="#8ef0ce" stroke-width="7" stroke-linejoin="round"/>
+  <text x="205" y="126" fill="#eef6f7" font-family="Segoe UI,Arial,sans-serif" font-size="58" font-weight="700" letter-spacing="8">MIZAN</text>
+  <text x="208" y="170" fill="#55d6c4" font-family="Segoe UI,Arial,sans-serif" font-size="21" letter-spacing="2">REPAIR WITH EVIDENCE</text>
+  <text x="66" y="256" fill="#a8bdc4" font-family="Segoe UI,Arial,sans-serif" font-size="15">LOCAL WORKBENCH / PYTHON + REACT / ARABIC + ENGLISH</text>
+  <text x="824" y="98" fill="#55d6c4" font-family="Segoe UI,Arial,sans-serif" font-size="14" letter-spacing="2">CORE + LAB</text>
+  <text x="824" y="140" fill="#eef6f7" font-family="Segoe UI,Arial,sans-serif" font-size="24">Inspect. Repair.</text>
+  <text x="824" y="174" fill="#eef6f7" font-family="Segoe UI,Arial,sans-serif" font-size="24">Verify. Preserve.</text>
+</svg>

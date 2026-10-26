@@ -1,0 +1,22 @@
+{
+  "release": "0.2.1",
+  "local_date": "2026-10-25",
+  "store": "C:\\Users\\dipoo\\Documents\\Codex\\2026-10-22\\mizan-2\\work\\qa-v021\\data",
+  "user_store_modified": false,
+  "scripts": [
+    {
+      "script": "browser-smoke.cjs",
+      "exit_code": 0,
+      "log": "C:\\Users\\dipoo\\Documents\\Codex\\2026-10-22\\mizan-2\\work\\qa-v021\\browser-smoke.cjs.log"
+    },
+    {
+      "script": "browser-regression.cjs",
+      "exit_code": 0,
+      "log": "C:\\Users\\dipoo\\Documents\\Codex\\2026-10-22\\mizan-2\\work\\qa-v021\\browser-regression.cjs.log"
+    }
+  ],
+  "status": "passed",
+  "active_runs_before_shutdown": 0,
+  "run_count": 4,
+  "service_stopped": true
+}

@@ -1,0 +1,174 @@
+:root {
+  font-family: Inter,"Segoe UI",Tahoma,Arial,sans-serif;
+  color-scheme: dark;
+  --bg: #101517;
+  --surface: #171e21;
+  --surface-2: #1d272b;
+  --surface-3: #253136;
+  --text: #e5ecee;
+  --muted: #94a8af;
+  --faint: #667f88;
+  --line: #2a393e;
+  --accent: #51d3be;
+  --accent-dark: #163d37;
+  --danger: #f19a98;
+  --warning: #e3c38c;
+  --radius: 12px;
+  --shadow: 0 12px 40px #0002;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+:root[data-theme=light] {
+  color-scheme: light;
+  --bg: #f0f4f4;
+  --surface: #fff;
+  --surface-2: #f6f9f9;
+  --surface-3: #e7eeee;
+  --text: #183138;
+  --muted: #506d76;
+  --faint: #6b8289;
+  --line: #d8e3e5;
+  --accent: #087d6b;
+  --accent-dark: #e0f5ef;
+  --danger: #ab3535;
+  --warning: #8e671c;
+  --shadow: 0 10px 40px #1231;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  outline-offset: 4px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: .45;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: 30px;
+  line-height: 1.2;
+  letter-spacing: -1px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+h2 {
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 600;
+  margin-bottom: 0;
+}
+
+h3 {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+p {
+  color: var(--muted);
+}
+
+small {
+  color: var(--muted);
+}
+
+code,
+pre,
+.mono {
+  font-family: "Cascadia Code",Consolas,monospace;
+}
+
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+svg {
+  flex-shrink: 0;
+}
+
+::selection {
+  background: var(--accent-dark);
+  color: var(--accent);
+}
+
+:root {
+  --accent-muted: var(--accent-dark);
+}
+
+.brand>span {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+}
+
+.brand-lab {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  margin-top: 1px;
+}
+
+@media (prefers-reduced-motion:reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

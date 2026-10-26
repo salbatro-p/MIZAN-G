@@ -1,0 +1,160 @@
+[
+  {
+    "type": "phase",
+    "data": {
+      "phase": "preparing",
+      "mode": "SIMULATION"
+    }
+  },
+  {
+    "type": "provider",
+    "data": {
+      "status": "ready",
+      "mode": "SIMULATION",
+      "model": "deterministic-fixtures-v1",
+      "tool_calling": false,
+      "message": "Deterministic fixture simulator. No model inference or measured model performance."
+    }
+  },
+  {
+    "type": "phase",
+    "data": {
+      "phase": "baseline"
+    }
+  },
+  {
+    "type": "tool",
+    "data": {
+      "status": "finished",
+      "returncode": 0,
+      "output": "test_explicit_positive_preserved (tests.test_existing.ExistingTests.test_explicit_positive_preserved) ... ok\r\ntest_none_uses_default (tests.test_existing.ExistingTests.test_none_uses_default) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.000s\r\n\r\nOK\r\n",
+      "output_truncated": false,
+      "duration_seconds": 0.172,
+      "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+      "name": "original_existing",
+      "suite": "tests",
+      "classification": "passed"
+    }
+  },
+  {
+    "type": "verification",
+    "data": {
+      "requested": false,
+      "policy": "off",
+      "decision_reason": "Policy off: existing tests remain mandatory",
+      "qualified": false
+    }
+  },
+  {
+    "type": "phase",
+    "data": {
+      "phase": "repairing",
+      "candidate": "candidate-01"
+    }
+  },
+  {
+    "type": "phase",
+    "data": {
+      "phase": "verifying",
+      "candidate": "candidate-01"
+    }
+  },
+  {
+    "type": "tool",
+    "data": {
+      "status": "finished",
+      "returncode": 0,
+      "output": "test_explicit_positive_preserved (tests.test_existing.ExistingTests.test_explicit_positive_preserved) ... ok\r\ntest_none_uses_default (tests.test_existing.ExistingTests.test_none_uses_default) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.000s\r\n\r\nOK\r\n",
+      "output_truncated": false,
+      "duration_seconds": 0.172,
+      "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+      "name": "candidate-01_existing",
+      "suite": "tests",
+      "classification": "passed"
+    }
+  },
+  {
+    "type": "candidate",
+    "data": {
+      "id": "candidate-01",
+      "status": "passed_executed_checks",
+      "checks": [
+        {
+          "status": "finished",
+          "returncode": 0,
+          "output": "test_explicit_positive_preserved (tests.test_existing.ExistingTests.test_explicit_positive_preserved) ... ok\r\ntest_none_uses_default (tests.test_existing.ExistingTests.test_none_uses_default) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.000s\r\n\r\nOK\r\n",
+          "output_truncated": false,
+          "duration_seconds": 0.172,
+          "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+          "name": "candidate-01_existing",
+          "suite": "tests",
+          "classification": "passed"
+        }
+      ],
+      "diff": "--- a/settings.py\n+++ b/settings.py\n@@ -1,3 +1,3 @@\n def choose_timeout(value, default=30):\n     \"\"\"Use the default only when value is None. Zero disables waiting.\"\"\"\n-    return value or default\n+    return default if value is None else value\n",
+      "score": 1,
+      "rationale": "Audited deterministic candidate; this is a simulation, not model output"
+    }
+  },
+  {
+    "type": "phase",
+    "data": {
+      "phase": "repairing",
+      "candidate": "candidate-02"
+    }
+  },
+  {
+    "type": "phase",
+    "data": {
+      "phase": "verifying",
+      "candidate": "candidate-02"
+    }
+  },
+  {
+    "type": "tool",
+    "data": {
+      "status": "finished",
+      "returncode": 1,
+      "output": "test_explicit_positive_preserved (tests.test_existing.ExistingTests.test_explicit_positive_preserved) ... FAIL\r\ntest_none_uses_default (tests.test_existing.ExistingTests.test_none_uses_default) ... ok\r\n\r\n======================================================================\r\nFAIL: test_explicit_positive_preserved (tests.test_existing.ExistingTests.test_explicit_positive_preserved)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\dipoo\\Documents\\Codex\\2026-10-22\\mizan-2\\outputs\\mizan\\reports\\evaluations\\simulation-984ce3bf9b00\\zero_none-off\\candidate-02\\tests\\test_existing.py\", line 8, in test_explicit_positive_preserved\r\n    self.assertEqual(choose_timeout(7), 7)\r\nAssertionError: 30 != 7\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.001s\r\n\r\nFAILED (failures=1)\r\n",
+      "output_truncated": false,
+      "duration_seconds": 0.188,
+      "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+      "name": "candidate-02_existing",
+      "suite": "tests",
+      "classification": "behavioral_failure"
+    }
+  },
+  {
+    "type": "candidate",
+    "data": {
+      "id": "candidate-02",
+      "status": "rejected",
+      "checks": [
+        {
+          "status": "finished",
+          "returncode": 1,
+          "output": "test_explicit_positive_preserved (tests.test_existing.ExistingTests.test_explicit_positive_preserved) ... FAIL\r\ntest_none_uses_default (tests.test_existing.ExistingTests.test_none_uses_default) ... ok\r\n\r\n======================================================================\r\nFAIL: test_explicit_positive_preserved (tests.test_existing.ExistingTests.test_explicit_positive_preserved)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\dipoo\\Documents\\Codex\\2026-10-22\\mizan-2\\outputs\\mizan\\reports\\evaluations\\simulation-984ce3bf9b00\\zero_none-off\\candidate-02\\tests\\test_existing.py\", line 8, in test_explicit_positive_preserved\r\n    self.assertEqual(choose_timeout(7), 7)\r\nAssertionError: 30 != 7\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.001s\r\n\r\nFAILED (failures=1)\r\n",
+          "output_truncated": false,
+          "duration_seconds": 0.188,
+          "isolation": "TRUSTED_FIXTURE_HOST_ONLY_NOT_A_SANDBOX",
+          "name": "candidate-02_existing",
+          "suite": "tests",
+          "classification": "behavioral_failure"
+        }
+      ],
+      "diff": "--- a/settings.py\n+++ b/settings.py\n@@ -1,3 +1,3 @@\n def choose_timeout(value, default=30):\n     \"\"\"Use the default only when value is None. Zero disables waiting.\"\"\"\n-    return value or default\n+    return 0 if value == 0 else default\n",
+      "score": 0,
+      "rationale": "Audited deterministic candidate; this is a simulation, not model output"
+    }
+  },
+  {
+    "type": "completed",
+    "data": {
+      "status": "completed",
+      "selected_candidate": "candidate-01",
+      "message": "Run finished; inspect executed checks",
+      "duration_seconds": 0.672,
+      "tool_calls": 6
+    }
+  }
+]

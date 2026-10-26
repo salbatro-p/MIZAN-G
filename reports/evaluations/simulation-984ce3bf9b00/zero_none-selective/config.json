@@ -1,0 +1,12 @@
+{
+  "provider": "simulation",
+  "policy": "selective",
+  "total_seconds": 90,
+  "tool_timeout_seconds": 15,
+  "max_tool_calls": 20,
+  "max_candidates": 2,
+  "max_output_bytes": 32768,
+  "model": "",
+  "endpoint": "",
+  "runner": "trusted_fixture"
+}

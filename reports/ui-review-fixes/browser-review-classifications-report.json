@@ -1,0 +1,8 @@
+{
+  "distinction": "Offline UI/transport fixtures with a temporary local HTTP server. No repair engine, model inference, or Docker execution.",
+  "checks": [
+    "Semantic classification badges, legacy conservative fallback, contradictory nonzero exit rejection, Arabic labels and 390px layout"
+  ],
+  "errors": [],
+  "status": "passed"
+}

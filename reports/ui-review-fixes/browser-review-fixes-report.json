@@ -1,0 +1,11 @@
+{
+  "distinction": "Offline UI/transport fixtures with a temporary local HTTP server. No repair engine, model inference, or Docker execution.",
+  "checks": [
+    "Semantic classification badges, legacy conservative fallback, contradictory nonzero exit rejection, Arabic labels and 390px layout",
+    "Actual HTTP request that never sends headers times out; manual reconnect aborts stale refresh and restores the composer",
+    "Actual HTTP partial JSON body times out and aborts; scheduled polling recovers without page reload"
+  ],
+  "errors": [],
+  "status": "failed",
+  "failure": "TimeoutError: page.waitForEvent: Timeout 30000ms exceeded while waiting for event \"filechooser\"\n=========================== logs ===========================\nwaiting for event \"filechooser\"\n============================================================"
+}

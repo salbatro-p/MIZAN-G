@@ -1,0 +1,18 @@
+{
+  "archive": "C:\\Users\\dipoo\\Documents\\Codex\\2026-10-22\\mizan-2\\outputs\\MIZAN-v0.2.1-source.zip",
+  "archive_sha256": "8dc72131ff200326a5f9a0c69552367db33157fde148ace09d6714d46a4446fc",
+  "archive_hashes_verified": true,
+  "file_count": 297,
+  "relocated_source_exit_code": 0,
+  "status": "passed",
+  "offline_smoke": {
+    "status": "passed",
+    "mode": "SIMULATION",
+    "source_root": "C:\\Users\\dipoo\\Documents\\Codex\\2026-10-22\\mizan-2\\work\\package-check-v021\\mizan",
+    "source_sha256": "80759e6e08bf1382f41351d3c21e1f873b5e7a04b499e23afacf45794f24e6e1",
+    "executed_checks": 4,
+    "parent_socket_guard": true,
+    "docker_network_isolation_tested": false,
+    "clean_dependency_install_tested": false
+  }
+}
